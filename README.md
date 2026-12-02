@@ -160,7 +160,7 @@ npx skills add ravid7000/skills --skill plan-with-me
 
 <details><summary>When the agent loads it</summary>
 
-Use when a request is too large, vague, or contested to start coding — "plan this with me", "help me think through X", "let's design this before I build it", "write an implementation plan / design doc / RFC", "how should I approach this refactor, migration, or integration". Triggers when requirements are ambiguous, when several designs are defensible, when a feature ask hides decisions nobody has made yet, or when an engineer wants to be walked through those decisions interactively before any code is written.
+Use when a request is too large, vague, or contested to code directly - "plan this with me", "help me think through X", "write a plan / design doc / RFC", or when a refactor, migration, or integration hides decisions nobody has made.
 
 </details>
 <!-- SKILLS_INDEX_END -->
