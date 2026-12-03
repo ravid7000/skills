@@ -1,5 +1,11 @@
 # @ravid7000/skills
 
+## 0.5.2
+
+### Patch Changes
+
+- [#25](https://github.com/ravid7000/skills/pull/25) [`9628a4c`](https://github.com/ravid7000/skills/commit/9628a4ce9cb2832201ddbf4630339bae4e26d903) Thanks [@ravid7000](https://github.com/ravid7000)! - Tightened `clean-code` and `clean-code-review` to favour the smallest diff: added an advisor sub-agent brief consulted before each step, reuse of installed packages, untrusted-text handling, and size-based review execution with capped low-priority comments.
+
 ## 0.5.1
 
 ### Patch Changes
