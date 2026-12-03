@@ -1,5 +1,11 @@
 # @ravid7000/skills
 
+## 0.5.1
+
+### Patch Changes
+
+- [#23](https://github.com/ravid7000/skills/pull/23) [`da137e4`](https://github.com/ravid7000/skills/commit/da137e452ddce9c0e78893003a13478b45f19270) Thanks [@ravid7000](https://github.com/ravid7000)! - `plan-with-me`: the agent never decides or recommends. Adds a scope ask (tier plus items), an approved area map grouped by similarity with decision estimates and research flags, group-by-group questions, a one-line progress indicator, and map re-approval when an answer diverges. Unclear or delegated answers are rephrased and re-asked, then go to Open Questions. Skill compressed, with host tools and common mistakes moved to references.
+
 ## 0.5.0
 
 ### Minor Changes
