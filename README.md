@@ -34,7 +34,7 @@ Prefer versioned installs, or using [agent-skills-cli](https://www.npmjs.com/pac
 | [**finder**](#finder) | Answers research questions from current, cited sources instead of model memory. |
 | [**handing-off-work**](#handing-off-work) | Writes a handoff a fresh agent can resume from — decisions, dead ends, and verified code state. |
 | [**instrumenting-for-observability**](#instrumenting-for-observability) | Adds logging, metrics, and tracing designed backwards from the questions an outage will ask. |
-| [**plan-with-me**](#plan-with-me) | Turns a vague request into an agreed, written plan by asking one grounded question at a time. |
+| [**plan-my-work**](#plan-my-work) | Turns a vague request into a fact-grounded OpenSpec change by asking one question at a time and logging every decision. |
 
 ### clean-code
 
@@ -148,19 +148,19 @@ Use when a new or changed feature, endpoint, background job, or client-side flow
 
 </details>
 
-### plan-with-me
+### plan-my-work
 
-`workflow` · [Read the skill →](https://github.com/ravid7000/skills/tree/master/skills/plan-with-me)
+`workflow` · [Read the skill →](https://github.com/ravid7000/skills/tree/master/skills/plan-my-work)
 
-Turns a vague request into an agreed, written plan by asking one grounded question at a time.
+Turns a vague request into a fact-grounded OpenSpec change by asking one question at a time and logging every decision.
 
 ```bash
-npx skills add ravid7000/skills --skill plan-with-me
+npx skills add ravid7000/skills --skill plan-my-work
 ```
 
 <details><summary>When the agent loads it</summary>
 
-Use when a request is too large, vague, or contested to code directly - "plan this with me", "help me think through X", "write a plan / design doc / RFC", or when a refactor, migration, or integration hides decisions nobody has made.
+Use when a request is too large, vague, or contested to build directly - "plan this", "plan my work", "help me think through X", "write a spec / proposal / design doc", "make an OpenSpec change" - or when a feature, refactor, migration, or integration hides decisions nobody has made yet.
 
 </details>
 <!-- SKILLS_INDEX_END -->

@@ -50,7 +50,7 @@ When the work is blocked, this section says what unblocks it and who or what can
 
 Two or three lines on what the work is meant to achieve — enough that the reader can tell whether a given change serves it. This is where a reader catches that the remaining steps have drifted from the point.
 
-If a plan document already exists (see the `plan-with-me` skill), link it rather than restating it.
+If a plan document already exists (see the `plan-my-work` skill), link it rather than restating it.
 
 ## State
 
