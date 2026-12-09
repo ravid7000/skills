@@ -35,7 +35,7 @@ An agent writing "I updated the auth middleware" from memory is reporting an int
 
 **Do not use for:**
 
-- **Planning work that hasn't happened yet** — use `plan-my-work`. A handoff records decisions already made; if the next step is genuinely undecided, what's needed is a planning session, and its plan document is a different artifact with a different reader
+- **Planning work that hasn't happened yet** — use `plan-with-me`. A handoff records decisions already made; if the next step is genuinely undecided, what's needed is a planning session, and its plan document is a different artifact with a different reader
 - **A pull request description** — written for a reviewer judging a finished change, not for someone resuming an unfinished one. It argues that the work is correct; a handoff says where the work stopped
 - **Permanent documentation, an ADR, or a runbook** — a handoff decays the moment the branch moves and is meant to be thrown away. A decision worth keeping should be promoted into real docs instead of left in a handoff nobody will find
 - **Answering "what did you just do?"** — that's a reply in the conversation. This skill's output is a file, and writing one for a question is overkill

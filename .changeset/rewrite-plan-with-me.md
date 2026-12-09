@@ -1,0 +1,7 @@
+---
+"@ravid7000/skills": major
+---
+
+**BREAKING:** `plan-with-me` is rewritten and now writes an OpenSpec change folder (`openspec/changes/<id>/` with `proposal.md`, `design.md`, `tasks.md`, and delta specs) instead of a single Markdown plan.
+
+The skill is shorter. It grounds itself in the code, existing specs, and fetched external docs before asking anything, uses model knowledge only for comparison, and confirms scope. It then maps the decision areas and asks one question at a time, most important area first. A decision log in `design.md` records whether the user, the agent (settled by a source), or the agent on the user's behalf ("you decide") made each choice. It runs `openspec validate --strict` when the CLI is installed.

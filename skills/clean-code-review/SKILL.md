@@ -25,7 +25,7 @@ Review the given changes against the PR intent and produce PR-style comments. Do
 
 - Writing or refactoring code - this skill only reports findings
 - Researching a library or pattern before reviewing - use `finder` for that
-- Reviewing a plan or design rather than a diff - use `plan-my-work`
+- Reviewing a plan or design rather than a diff - use `plan-with-me`
 
 The repo's CLAUDE.md is used only for commands (lint, type-check, tests) and architecture facts. For coding rules, the clean-code and clean-code-review skills win, including over its file-size and splitting rules.
 

@@ -1,6 +1,6 @@
 ---
-name: plan-my-work
-description: Use when a request is too large, vague, or contested to build directly - "plan this", "plan my work", "help me think through X", "write a spec / proposal / design doc", "make an OpenSpec change" - or when a feature, refactor, migration, or integration hides decisions nobody has made yet.
+name: plan-with-me
+description: Use when a request is too large, vague, or contested to build directly - "plan this with me", "plan my work", "help me think through X", "write a spec / proposal / design doc", "make an OpenSpec change" - or when a feature, refactor, migration, or integration hides decisions nobody has made yet.
 license: MIT
 compatibility: Interactive sessions only. Needs codebase read access, web search or fetch, and write access to one openspec/changes folder. Uses the openspec CLI if installed.
 metadata:
@@ -8,7 +8,7 @@ metadata:
   tagline: Turns a vague request into a fact-grounded OpenSpec change by asking one question at a time and logging every decision.
 ---
 
-# Plan My Work
+# Plan With Me
 
 ## Overview
 

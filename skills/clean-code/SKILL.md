@@ -23,7 +23,7 @@ A short rule set for making the smallest change that delivers the intent. Follow
 
 - Reviewing an existing diff and reporting findings - use `clean-code-review`
 - Researching a library or pattern with no code to write yet - use `finder`
-- Designing or planning before implementation - use `plan-my-work`
+- Designing or planning before implementation - use `plan-with-me`
 
 The repo's CLAUDE.md is for commands and architecture facts only. These rules win on coding style, including its file-size and splitting rules.
 
