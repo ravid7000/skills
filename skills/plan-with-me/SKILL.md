@@ -92,7 +92,7 @@ If an answer reverses an earlier decision or adds an area, update the map and ge
 
 ### 6. Check coverage
 
-Stop asking only when:
+Move on to writing only when:
 
 - every area in the map has decisions
 - every requirement can be written with SHALL and at least one testable WHEN/THEN scenario
@@ -111,5 +111,21 @@ Confirm the change id (kebab-case, e.g. `add-csv-export`) and the root (default 
 - `tasks.md` - numbered checklist with verification
 
 Follow [`references/openspec-format.md`](references/openspec-format.md) exactly. If `openspec` is installed, run `openspec validate <id> --strict` and fix every error.
+
+### 8. Review with the user, section by section
+
+The Q&A isn't over until the user agrees with what was written. Walk through it in this order, one section per turn:
+
+1. `proposal.md` - why, scope, capabilities
+2. each `specs/<capability>/spec.md` - every requirement and its scenarios
+3. `design.md` - the decision log, risks, open questions
+4. `tasks.md` - the steps and how each is verified
+
+For each section, give the file path and a plain-words summary (requirements as "when X, the system does Y"), then ask: **confirm or correct?**
+
+- **Confirm** - move to the next section.
+- **Correct** - if it's a new or changed decision, ask it like any other question and log it. Update every affected file, validate again, and show the section again. A correction that changes an approved section reopens that section.
+
+Close only when every section is confirmed. If the user stops early, list each unconfirmed section under Open Questions in `design.md`.
 
 Print the folder path, a three-line summary, the decision counts (user / agent / delegated), and the open-question count. Ask whether to implement, then stop.
