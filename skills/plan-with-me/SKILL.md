@@ -1,159 +1,144 @@
 ---
 name: plan-with-me
-description: Use when a request is too large, vague, or contested to code directly - "plan this with me", "help me think through X", "write a plan / design doc / RFC", or when a refactor, migration, or integration hides decisions nobody has made.
+description: Use when a request is too large, vague, or contested to build directly - "plan this with me", "plan my work", "help me think through X", "write a spec / proposal / design doc", "make an OpenSpec change", "record the decisions as we go" - or when a feature, refactor, migration, or integration hides decisions nobody has made yet.
 license: MIT
-compatibility: Interactive sessions only. Needs codebase read access, one writable Markdown file, and ideally the host's question tool and web search.
+compatibility: Interactive sessions only. Needs codebase read access, web search or fetch, and write access to one openspec/changes folder. Uses the openspec CLI if installed.
 metadata:
   category: workflow
-  tagline: Turns a vague request into an agreed, written plan by asking one grounded question at a time.
+  tagline: Turns a vague request into a fact-grounded OpenSpec change by asking one question at a time and logging every decision.
 ---
 
 # Plan With Me
 
 ## Overview
 
-Turns a vague request into an agreed, written plan. The agent finds facts; the user makes every decision.
+Turns a request into an OpenSpec change folder. Facts come from sources. Decisions come from the user. Invoked partway through a session, it keeps a decision log in chat instead (see [Mid-session: log-only mode](#mid-session-log-only-mode)).
 
-> **One question per turn.**
+> **Facts first: from sources, never from memory.**
 >
-> **The agent never decides and never recommends. Every unknown is settled by evidence or by the user, or stays open.**
+> **One question per turn, most important area first.**
 >
-> **Everything is visible to the user, in plain words, with its source.**
+> **Every decision is logged with who made it and why.**
 
 ## When to Use
 
 - A request that hides decisions nobody has made
-- Several defensible designs, or a refactor, migration, or integration where sequencing matters
-- The user asks for a plan, design doc, RFC, or "let's think this through"
+- A feature, refactor, migration, or integration with several defensible designs
+- The user asks for a plan, spec, proposal, design doc, or OpenSpec change
+- Partway through a session, the user wants the decisions recorded in chat
 
 **Do not use for:**
 
 - A change that is obvious once you read the code
-- A bug with an unknown cause - diagnose first
-- A research question - use `finder`
+- A bug with an unknown cause - diagnose it first with `debug-flow`
+- A pure research question with no decisions - use `finder`
+- Recording work already done for the next person - use `handing-off-work`
 - Unattended runs with nobody to answer
 
-## Guardrails
+## Rules
 
-State these at the start.
+- **No code** (full flow only). The only output is the change folder. Implementing needs the user's go-ahead in a later turn.
+- **Sources over memory.** Every factual claim cites a source: `path/file.ts:42`, a full URL, or a command's output. Use your own knowledge only to compare sources or to know what to look up, and label it `agent knowledge`. If sources disagree with it, sources win.
+- **Read-only grounding.** No installs, branch switches, or writes before the user agrees.
+- **Plain words. No made-up IDs** (D1, R2). Name things by what they are.
 
-- **No code.** One Markdown plan is the only artifact. Snippets live only inside it.
-- **Implementing needs the user's go-ahead in a turn after the plan exists**, even if the request said "plan and build".
-- **One file, at a confirmed path.** Ask before overwriting. Touch nothing else.
-- **Grounding is read-only.** No branch switches, installs, migrations, or writing builds without asking.
-- **Nothing sensitive** in the plan.
+## Choose the mode
 
-## Talking to the user
+- **Full flow** - the conversation has no earlier work on this task. Follow the Process below.
+- **Log-only** - the skill is invoked partway through a session that already has work on this task. Use [Mid-session: log-only mode](#mid-session-log-only-mode). Switch to the full flow only if the user asks for a plan or an OpenSpec change.
 
-- **Plain words.** Short sentences, everyday language. Explain any technical term in a few words the first time.
-- **Cite every claim** from code, research, or a finding, where it is made: `path/to/file.ts:42`, a full URL, or the user's earlier answer. No claim without its source.
-- **No made-up labels.** Never use IDs like D1, R1, G2, or E2E-01. Name each group, decision, or step by what it is.
-- **Show your work.** Say what you checked, what you found, and what is still unknown.
-
-## Core Process
+## Process
 
 ### 1. Ground
 
-Read about 5-15 files: where the change lands, prior art, decided constraints, adjacent callers. Restate the findings in a few lines with file paths. That is the first thing the user sees.
+Before asking anything, collect the facts:
 
-### 2. Confirm intent and scope
+1. **Code** - where the change lands, similar existing code, callers, config, tests, existing docs and ADRs.
+2. **Existing specs** - if `openspec` is installed, run `openspec list --specs` and read related specs. Otherwise read `openspec/specs/` if it exists.
+3. **External sources** - official docs, changelogs, release notes, and standards for every library, API, or tool involved, at the versions the project uses. Fetch them; don't recall them.
+4. **Compare** - where sources disagree with what you expected, say so.
 
-State the goal in one sentence and a short "done" list, then ask:
+Show a short findings list, each item with its source, and what is still unknown.
 
-1. **Depth tier** - MVP, Standard, or Full, generated for this request, each saying what it includes.
-2. **Scope items** - a multi-select of up to 4 deliverables or boundaries from grounding or the request, all in the chosen tier; the user ticks any to drop. A blocker found in grounding is always one of them.
+### 2. Confirm scope
 
-### 3. Area map
+State the goal in one sentence, then list in scope, out of scope, and assumptions. Ask the user to confirm or change them. Don't go on until scope is confirmed.
 
-Group the areas needing decisions by similarity, ordered by how much of the plan each could change. Give each group an estimated range of decisions, and flag `research` where an answer needs the web, docs, or another codebase. If none does, say so in one line. Get the map approved.
+### 3. Map decision areas
 
-```text
-Area map - Standard - est. 9-12
-Data model    3-4  research: ORM migration docs
-API boundary  2-3
-```
+List every area that needs a user decision, ordered by how much of the plan it could change. Show the user each area's open questions and note any that need more research. Get the map approved. Add or remove areas only with the user's agreement.
 
-Before a research group's first question, do the research and show 2-3 lines of findings with sources. Never guess.
+### 4. Ask, one question at a time
 
-### 4. Ask, group by group
+Start with the most important area. Finish an area before moving on. Each question has:
 
-One question per call, one group at a time. Each question has:
+- **Context** - the facts that raised it, with sources
+- **Options** - 2-4 real choices, each with its trade-off
+- **Impact** - what in the plan changes with the answer
 
-- **Context** - what in the code raised it, with its source
-- **Options** - 2-4 viable choices, each with its real tradeoff. No recommendation, no preferred order
-- **Consequence** - what in the plan changes with the answer
+Use the host's question tool if it has one (e.g. `AskUserQuestion`), otherwise ask in prose, and end the turn. Never ask what a source can answer: look it up and log it as decided by the agent.
 
-Context, consequence, and any reason you give state only facts with sources. No judgement words like "easy", "safer", or "simpler" outside an option's own tradeoff.
+**Who decides:**
 
-Ask decisions, never facts you can look up. Code precedent is an option, not an answer. If an answer seems to make a question or a whole group unneeded, say why with its source and ask the user before dropping it.
-
-If the answer is not a choice ("you decide", "I don't understand", unclear), rephrase in plain words with a concrete example and ask again. If it is still not a choice, ask one smaller question that would settle it. If that is still not a choice, it goes to Open Questions. The agent never picks.
-
-Use the host's question tool; prose only when none exists. Inside a subagent, return the next question to the parent. See [`references/host-tools.md`](references/host-tools.md).
-
-### 5. Resolve unknowns
-
-In order: the codebase, then authoritative sources (cite them), then the user, then Open Questions. Nothing is written as decided unless a file, a source, or the user settled it.
-
-### 6. Show state; re-plan on divergence
-
-After every answer, setup included, show the decision list (choice plus who or what settled it) and one short progress line: decisions done out of the estimate, open questions counted separately, and the current group's name (for example "3 of 8-11 done, 1 open - Where the checks live"). Before the map is approved, show setup steps instead (for example "Setup 1 of 3: depth done").
-
-An answer diverges when it adds or removes a group, flips an earlier decision, or moves the estimate by 30% or more against the last approved map. Then show what changed in the map and get approval before the next question.
-
-If an answer asks for new work instead of picking an option, show the map with the new work added and ask once whether to add it and use that map. If yes, ask the original question again.
-
-### 7. Stop
-
-Stop when every step is settled, or when the user says so. On an early stop, list every unasked question, mark which you think block a step (a step can't be written without it) with a reason for each, and have the user confirm or change that list. Ask each confirmed blocker. If declined, ask once more in simpler words with an example and one line on which step it blocks; a declined blocker goes to Open Questions marked blocking. Everything else goes to Open Questions. Never hint at an answer for any of them.
-
-Ready when: every step names its files and verification, every decision traces to code, a source, or the user, nothing blocks the first step, and out-of-scope is written down. If 8-10 questions in it isn't converging, propose phases and plan phase 1.
-
-### 8. Write the file
-
-Always ask where to save the file, early stop included. Offer an existing plans folder if there is one, plus `docs/plans/<yyyy-mm-dd>-<slug>.md` and `~/plans/<yyyy-mm-dd>-<slug>.md` (outside the repo). Other paths come via Other. Write one file from the template. Print only the path, the Summary, and the open-question count, ask whether to implement, and stop.
-
-## Plan Template
-
-Short sentences. Tables one line per row. Reasoning goes in Details.
-
-```markdown
-# <Title>
-
-## Summary
-<!-- 3-5 lines: goal, tier, approach, size, main risk -->
-
-## Scope
-**In scope**
-1. <item>
-
-**Out of scope**
-1. <item>
-
-## Steps
-1. **<step>** - <change>. Files: `...`. Verify: <how>.
-
-## Details
-<!-- Grounding with paths, research and sources, rejected options -->
-
-## Done when
-1. <observable condition>
-
-## Decisions
-| Decision | Choice | Settled by |
+| Situation | Decided by | Logged as |
 | - | - | - |
-| <question> | <choice> | user / `path:line` / <url> |
+| A source settles it | agent | `agent` + source |
+| The user picks | user | `user` |
+| The user says "you decide" | agent picks, gives reasons and sources | `agent (delegated)` |
+| Still unclear after one rephrase | nobody | Open question |
 
-## Verification
-<!-- Tests and checks -->
+### 5. Keep the decision log
 
-## Open questions
-| Item | Blocks | Who settles it |
-| - | - | - |
-```
+After every answer, show the full log and one progress line ("6 decided, 1 open - area: data model"):
 
-## References
+| Decision | Choice | Decided by | Source / reason |
+| - | - | - | - |
 
-- [`references/question-bank.md`](references/question-bank.md) - what to ask per kind of change, and what to look up instead
-- [`references/host-tools.md`](references/host-tools.md) - question tools per host and prose fallback
-- [`references/common-mistakes.md`](references/common-mistakes.md) - mistakes and fixes
+If an answer reverses an earlier decision or adds an area, update the map and get it approved again.
+
+### 6. Check coverage
+
+Move on to writing only when:
+
+- every area in the map has decisions
+- every requirement can be written with SHALL and at least one testable WHEN/THEN scenario
+- every task names what it changes and how it is verified
+- nothing blocks the first task
+
+If the user stops early, list the unasked questions and which tasks they block. Unanswered ones go to Open Questions.
+
+### 7. Write the OpenSpec change
+
+Confirm the change id (kebab-case, e.g. `add-csv-export`) and the root (default `openspec/changes/<id>/`). Ask before overwriting anything. Write:
+
+- `proposal.md` - why, what changes, capabilities, impact
+- `specs/<capability>/spec.md` - one delta per capability
+- `design.md` - context, goals and non-goals, the **decision log** under `## Decisions`, risks, migration, open questions
+- `tasks.md` - numbered checklist with verification
+
+Follow [`references/openspec-format.md`](references/openspec-format.md) exactly. If `openspec` is installed, run `openspec validate <id> --strict` and fix every error.
+
+### 8. Review with the user, section by section
+
+The Q&A isn't over until the user agrees with what was written. Walk through it in this order, one section per turn:
+
+1. `proposal.md` - why, scope, capabilities
+2. each `specs/<capability>/spec.md` - every requirement and its scenarios
+3. `design.md` - the decision log, risks, open questions
+4. `tasks.md` - the steps and how each is verified
+
+For each section, give the file path and a plain-words summary (requirements as "when X, the system does Y"), then ask: **confirm or correct?**
+
+- **Confirm** - move to the next section.
+- **Correct** - if it's a new or changed decision, ask it like any other question and log it. Update every affected file, validate again, and show the section again. A correction that changes an approved section reopens that section.
+
+Close only when every section is confirmed. If the user stops early, list each unconfirmed section under Open Questions in `design.md`.
+
+Print the folder path, a three-line summary, the decision counts (user / agent / delegated), and the open-question count. Ask whether to implement, then stop.
+
+## Mid-session: log-only mode
+
+1. **Harvest.** Read the conversation so far and put every decision already made into the decision log (step 5's table): who made it (`user` or `agent`) and where (quote or point to the message). Don't ask the user to confirm the list.
+2. **Keep working.** Carry on with the task as before. The "No code" rule doesn't apply here, and no OpenSpec files are written unless the user asks.
+3. **Ask open decisions.** When the work reaches a choice nobody has made, ask it as in step 4: one question, with context, options and impact, grounded in sources. Never ask what a source can answer.
+4. **Log the answers.** Log each answer to the skill's questions, then show the full log in chat. Decisions made outside these questions aren't added after the harvest.
