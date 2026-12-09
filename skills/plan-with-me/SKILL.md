@@ -1,6 +1,6 @@
 ---
 name: plan-with-me
-description: Use when a request is too large, vague, or contested to build directly - "plan this with me", "plan my work", "help me think through X", "write a spec / proposal / design doc", "make an OpenSpec change" - or when a feature, refactor, migration, or integration hides decisions nobody has made yet.
+description: Use when a request is too large, vague, or contested to build directly - "plan this with me", "plan my work", "help me think through X", "write a spec / proposal / design doc", "make an OpenSpec change", "record the decisions as we go" - or when a feature, refactor, migration, or integration hides decisions nobody has made yet.
 license: MIT
 compatibility: Interactive sessions only. Needs codebase read access, web search or fetch, and write access to one openspec/changes folder. Uses the openspec CLI if installed.
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 ## Overview
 
-Turns a request into an OpenSpec change folder. Facts come from sources. Decisions come from the user.
+Turns a request into an OpenSpec change folder. Facts come from sources. Decisions come from the user. Invoked partway through a session, it keeps a decision log in chat instead (see [Mid-session: log-only mode](#mid-session-log-only-mode)).
 
 > **Facts first: from sources, never from memory.**
 >
@@ -25,6 +25,7 @@ Turns a request into an OpenSpec change folder. Facts come from sources. Decisio
 - A request that hides decisions nobody has made
 - A feature, refactor, migration, or integration with several defensible designs
 - The user asks for a plan, spec, proposal, design doc, or OpenSpec change
+- Partway through a session, the user wants the decisions recorded in chat
 
 **Do not use for:**
 
@@ -36,10 +37,15 @@ Turns a request into an OpenSpec change folder. Facts come from sources. Decisio
 
 ## Rules
 
-- **No code.** The only output is the change folder. Implementing needs the user's go-ahead in a later turn.
+- **No code** (full flow only). The only output is the change folder. Implementing needs the user's go-ahead in a later turn.
 - **Sources over memory.** Every factual claim cites a source: `path/file.ts:42`, a full URL, or a command's output. Use your own knowledge only to compare sources or to know what to look up, and label it `agent knowledge`. If sources disagree with it, sources win.
 - **Read-only grounding.** No installs, branch switches, or writes before the user agrees.
 - **Plain words. No made-up IDs** (D1, R2). Name things by what they are.
+
+## Choose the mode
+
+- **Full flow** - the conversation has no earlier work on this task. Follow the Process below.
+- **Log-only** - the skill is invoked partway through a session that already has work on this task. Use [Mid-session: log-only mode](#mid-session-log-only-mode). Switch to the full flow only if the user asks for a plan or an OpenSpec change.
 
 ## Process
 
@@ -129,3 +135,10 @@ For each section, give the file path and a plain-words summary (requirements as 
 Close only when every section is confirmed. If the user stops early, list each unconfirmed section under Open Questions in `design.md`.
 
 Print the folder path, a three-line summary, the decision counts (user / agent / delegated), and the open-question count. Ask whether to implement, then stop.
+
+## Mid-session: log-only mode
+
+1. **Harvest.** Read the conversation so far and put every decision already made into the decision log (step 5's table): who made it (`user` or `agent`) and where (quote or point to the message). Don't ask the user to confirm the list.
+2. **Keep working.** Carry on with the task as before. The "No code" rule doesn't apply here, and no OpenSpec files are written unless the user asks.
+3. **Ask open decisions.** When the work reaches a choice nobody has made, ask it as in step 4: one question, with context, options and impact, grounded in sources. Never ask what a source can answer.
+4. **Log the answers.** Log each answer to the skill's questions, then show the full log in chat. Decisions made outside these questions aren't added after the harvest.
