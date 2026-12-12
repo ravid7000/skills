@@ -35,6 +35,7 @@ Prefer versioned installs, or using [agent-skills-cli](https://www.npmjs.com/pac
 | [**handing-off-work**](#handing-off-work) | Writes a handoff a fresh agent can resume from — decisions, dead ends, and verified code state. |
 | [**instrumenting-for-observability**](#instrumenting-for-observability) | Adds logging, metrics, and tracing designed backwards from the questions an outage will ask. |
 | [**plan-with-me**](#plan-with-me) | Turns a vague request into a fact-grounded OpenSpec change by asking one question at a time and logging every decision. |
+| [**write-for-me**](#write-for-me) | Writes and rewrites content for a named reader, from marketing copy to technical docs to de-AI'd drafts. |
 
 ### clean-code
 
@@ -163,6 +164,22 @@ npx skills add ravid7000/skills --skill plan-with-me
 Use when a request is too large, vague, or contested to build directly - "plan this with me", "plan my work", "help me think through X", "write a spec / proposal / design doc", "make an OpenSpec change", "record the decisions as we go" - or when a feature, refactor, migration, or integration hides decisions nobody has made yet.
 
 </details>
+
+### write-for-me
+
+`writing` · [Read the skill →](https://github.com/ravid7000/skills/tree/master/skills/write-for-me)
+
+Writes and rewrites content for a named reader, from marketing copy to technical docs to de-AI'd drafts.
+
+```bash
+npx skills add ravid7000/skills --skill write-for-me
+```
+
+<details><summary>When the agent loads it</summary>
+
+Use when writing or rewriting content for a specific audience, adapting one message for several readers, writing technical docs such as tutorials, how-to guides, reference pages or explainers, or rewriting AI-generated drafts to remove AI-style patterns. Triggers on "write this for <audience>", "make versions for engineers and managers", "rewrite this doc", "make this sound less like AI", "write a tutorial/how-to/reference for X".
+
+</details>
 <!-- SKILLS_INDEX_END -->
 
 ## What is an Agent Skill?
@@ -227,7 +244,7 @@ npm run index        # regenerates the Skills section above
 npx changeset        # release note for the change
 ```
 
-Every skill is validated in CI, declares one category from a closed set (`meta`, `research`, `workflow`, `diagnostics`, `maintenance`), and must say both when to use it and when not to. The Skills section above is generated from frontmatter — don't edit it by hand.
+Every skill is validated in CI, declares one category from a closed set (`meta`, `research`, `workflow`, `diagnostics`, `maintenance`, `writing`), and must say both when to use it and when not to. The Skills section above is generated from frontmatter — don't edit it by hand.
 
 Full guide in [CONTRIBUTING.md](https://github.com/ravid7000/skills/blob/master/CONTRIBUTING.md), or read the [`creating-agent-skills`](https://github.com/ravid7000/skills/blob/master/skills/creating-agent-skills/SKILL.md) skill, which documents its own creation process.
 
