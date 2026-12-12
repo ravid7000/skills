@@ -15,7 +15,7 @@ const RECOMMENDED_MAX_BODY_LINES = 500;
 // Repo policy, not part of the agentskills.io spec (which treats metadata as
 // free-form). Adding a category is a deliberate one-line change here so that it
 // surfaces in review instead of drifting skill by skill.
-const ALLOWED_CATEGORIES = ['meta', 'research', 'workflow', 'diagnostics', 'maintenance'];
+const ALLOWED_CATEGORIES = ['meta', 'research', 'workflow', 'diagnostics', 'maintenance', 'writing'];
 
 // `description` is written for agents deciding whether to load a skill, so it's
 // long and trigger-shaped. `tagline` is the human-facing one-liner used on the

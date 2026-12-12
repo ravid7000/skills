@@ -71,6 +71,7 @@ Every skill declares exactly one `metadata.category`. The vocabulary is closed a
 | `workflow` | How work gets planned, reviewed, and shipped |
 | `diagnostics` | Finding out why something is wrong, or making a system diagnosable |
 | `maintenance` | Changing existing code safely |
+| `writing` | Writing or rewriting prose for a reader: content, docs, and edits |
 
 Requiring this field is **repo policy**, not part of the [agentskills.io specification](https://agentskills.io/specification), which treats `metadata` as free-form. If none of the five fits, that's a signal worth discussing in the PR — add the new value to `ALLOWED_CATEGORIES` in [`scripts/validate-skills.js`](../../scripts/validate-skills.js) and document it in the table above, so growing the vocabulary is a visible decision rather than a silent one.
 
