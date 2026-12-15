@@ -1,5 +1,11 @@
 # @ravid7000/skills
 
+## 1.1.0
+
+### Minor Changes
+
+- [#29](https://github.com/ravid7000/skills/pull/29) [`5e1b649`](https://github.com/ravid7000/skills/commit/5e1b6494a1b083d160ecf96716d7474a0db0ed0b) Thanks [@ravid7000](https://github.com/ravid7000)! - Add the `write-for-me` skill for writing and rewriting content for a named reader, including technical docs and AI-generated drafts, and add a `writing` category.
+
 ## 1.0.0
 
 ### Major Changes
