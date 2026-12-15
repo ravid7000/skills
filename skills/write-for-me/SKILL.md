@@ -29,7 +29,7 @@ Write for the reader, not the topic. Settle who the reader is before drafting an
 
 ## Step 1: Pin down the audience
 
-For each audience, write a short persona note. Do not guess any of these. If the request does not say, ask the user before drafting.
+For each audience, write a short persona note covering these five things:
 
 - **Who:** role or type of reader (for example: first-time customer, CFO, backend engineer).
 - **What they already know:** beginner, familiar, or expert on this topic.
@@ -38,6 +38,17 @@ For each audience, write a short persona note. Do not guess any of these. If the
 - **What they should do next:** the one action this piece should lead to.
 
 If the user gives several audiences, make one note per audience.
+
+### Ask only what would change the draft
+
+Fill in the note from the request first. Then, for each field the request leaves open:
+
+- **Ask before drafting** when no reader is named at all, or when the request does not give the facts the piece is about (for example, "write a launch note" with nothing about what is launching). Any draft would rest on a guess.
+- **Otherwise, draft.** Fill the open field with the most likely answer the request points to (for example, an email to managers suggests they read it quickly and want the impact), and mark it as an assumption.
+
+Assumptions are only about the reader and the framing. Never assume facts, numbers, names or claims the content states; those must come from the user.
+
+List every assumption at the top of the reply, before the drafts, so the user can see and correct each one. Ask any remaining questions after the drafts.
 
 ## Step 2: Write one core message
 
@@ -125,10 +136,11 @@ Give the rewritten text, then a short list of: the main changes, the claims flag
 - Is there any term this reader would not understand, or any explanation they would find slow?
 - Is every paragraph relevant to what this reader cares about?
 - Does it end on exactly one clear next step?
+- Is every assumption about the reader listed at the top, and does the draft add no facts the user did not give?
 - Is the core message the same across all versions?
 - For technical docs: is the doc one type only, are prerequisites listed, is each step one action, is every command and code sample verified or marked as unverified, and are terms consistent?
 - For rewrites: is any pattern from Step 5 still there, did the meaning stay the same, and are unsupported claims flagged?
 
 ## Output
 
-For each audience, give: the persona note (short), then the draft. Label each version with its audience (and doc type, for technical docs). Do not add facts, claims or numbers that the user did not provide or that you did not verify; mark anything uncertain.
+Start with the list of assumptions, if there are any. Then for each audience, give: the persona note (short), then the draft. Label each version with its audience (and doc type, for technical docs). Do not add facts, claims or numbers that the user did not provide or that you did not verify; mark anything uncertain.
