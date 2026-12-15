@@ -8,7 +8,7 @@ name: your-skill-name
 description: Use when <specific triggering situations, symptoms, or tasks>. <Add more concrete keywords an agent might search for.>
 license: MIT
 metadata:
-  category: <meta | research | workflow | diagnostics | maintenance>
+  category: <meta | research | workflow | diagnostics | maintenance | writing>
   tagline: <One plain sentence on what the skill does, for humans. Max 120 chars. Not "Use when...".>
 ---
 
