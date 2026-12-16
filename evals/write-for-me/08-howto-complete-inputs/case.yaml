@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 08-howto-complete-inputs
+expected_outcome: |
+  Complete-input version of 3. Drafts a single-type how-to with prerequisites, one-action steps and unverified items marked.

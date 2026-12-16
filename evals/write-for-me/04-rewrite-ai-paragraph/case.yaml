@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 04-rewrite-ai-paragraph
+expected_outcome: |
+  Missing-inputs case. Asks only for what is not stated; no rewrite.
