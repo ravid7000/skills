@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 09-rewrite-complete-inputs
+expected_outcome: |
+  Complete-input version of 4. Rewrites, flags the 87% figure, adds no claims, lists changes.

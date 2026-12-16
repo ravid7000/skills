@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 07-launch-note-complete-inputs
+expected_outcome: |
+  Complete-input version of 1b. Drafts both versions with persona notes and one core message, no invented facts, no needless questions.
