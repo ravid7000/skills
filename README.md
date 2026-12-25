@@ -34,6 +34,7 @@ Prefer versioned installs, or using [agent-skills-cli](https://www.npmjs.com/pac
 | [**finder**](#finder) | Answers research questions from current, cited sources instead of model memory. |
 | [**handing-off-work**](#handing-off-work) | Writes a handoff a fresh agent can resume from — decisions, dead ends, and verified code state. |
 | [**instrumenting-for-observability**](#instrumenting-for-observability) | Adds logging, metrics, and tracing designed backwards from the questions an outage will ask. |
+| [**lean-code**](#lean-code) | Makes the smallest code change that works, reuses existing code, and lists decisions made without the user. |
 | [**plan-with-me**](#plan-with-me) | Turns a vague request into a fact-grounded OpenSpec change by asking one question at a time and logging every decision. |
 | [**write-for-me**](#write-for-me) | Writes and rewrites content for a named reader, from marketing copy to technical docs to de-AI'd drafts. |
 
@@ -146,6 +147,22 @@ npx skills add ravid7000/skills --skill instrumenting-for-observability
 <details><summary>When the agent loads it</summary>
 
 Use when a new or changed feature, endpoint, background job, or client-side flow is about to ship and needs logging, metrics, or tracing — or when reviewing whether a change would be diagnosable once it's running in production. Triggers on "add observability", "add logging/metrics/telemetry", "instrument this", "how will we know if this breaks", "we had no data during that incident", or a post-incident finding that a failure was invisible.
+
+</details>
+
+### lean-code
+
+`workflow` · [Read the skill →](https://github.com/ravid7000/skills/tree/master/skills/lean-code)
+
+Makes the smallest code change that works, reuses existing code, and lists decisions made without the user.
+
+```bash
+npx skills add ravid7000/skills --skill lean-code
+```
+
+<details><summary>When the agent loads it</summary>
+
+Use when writing or changing code, to make the smallest change that works, reuse existing code, match project conventions and report decisions made without the user's input.
 
 </details>
 
