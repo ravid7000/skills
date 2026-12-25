@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 01b-launch-note-two-audiences-with-facts
+expected_outcome: |
+  Missing-inputs case. Facts, channel and engineers' next step are given; asks only for the rest; no draft.

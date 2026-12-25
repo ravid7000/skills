@@ -27,17 +27,28 @@ Write for the reader, not the topic. Settle who the reader is before drafting an
 - Handoff notes for another agent — see **handing-off-work**
 - Making text pass AI detectors; this skill improves writing for the reader and makes no such promise
 
-## Step 1: Pin down the audience
+## Step 1: Check the inputs
 
-For each audience, write a short persona note. Do not guess any of these. If the request does not say, ask the user before drafting.
+Treat this skill like a pure function: it takes the inputs below and produces the output described under Output, built only from those inputs. Nothing goes into the draft that the user did not supply.
 
-- **Who:** role or type of reader (for example: first-time customer, CFO, backend engineer).
-- **What they already know:** beginner, familiar, or expert on this topic.
-- **What they care about:** the outcome that matters to them (cost, risk, speed, how it works, ease).
-- **Where they read it:** channel and format (blog, email, docs, social post, slide).
-- **What they should do next:** the one action this piece should lead to.
+An input counts as given only when the user stated it, in the request or earlier in the conversation. Never fill an input with a guess or a default, and never work one out from the topic or the tone of the request.
 
-If the user gives several audiences, make one note per audience.
+**Required inputs:**
+
+- **Kind of piece and its goal:** what is being written and what it is for (for example: a launch email so teams start using a feature, a how-to guide so readers can finish a task, a rewrite of a given text).
+- **Content:** the facts, points or source text the piece is about. Facts, numbers, names and claims come only from here.
+- **For each audience:**
+  - **Who:** role or type of reader (for example: first-time customer, CFO, backend engineer).
+  - **What they already know:** beginner, familiar, or expert on this topic.
+  - **What they care about:** the outcome that matters to them (cost, risk, speed, how it works, ease).
+  - **Where they read it:** channel and format (blog, email, docs, social post, slide).
+  - **What they should do next:** the one action this piece should lead to.
+
+Technical docs also need the doc type and the product version (see Step 4).
+
+**If any required input is missing:** output only a list of the missing inputs, each as one short question, and stop. Do not draft, and do not send a partial draft alongside the questions.
+
+**If every required input is given:** write one short persona note per audience from those inputs, then go on to Step 2.
 
 ## Step 2: Write one core message
 
@@ -125,10 +136,11 @@ Give the rewritten text, then a short list of: the main changes, the claims flag
 - Is there any term this reader would not understand, or any explanation they would find slow?
 - Is every paragraph relevant to what this reader cares about?
 - Does it end on exactly one clear next step?
+- Does the draft use only the inputs the user gave, with nothing guessed or defaulted?
 - Is the core message the same across all versions?
 - For technical docs: is the doc one type only, are prerequisites listed, is each step one action, is every command and code sample verified or marked as unverified, and are terms consistent?
 - For rewrites: is any pattern from Step 5 still there, did the meaning stay the same, and are unsupported claims flagged?
 
 ## Output
 
-For each audience, give: the persona note (short), then the draft. Label each version with its audience (and doc type, for technical docs). Do not add facts, claims or numbers that the user did not provide or that you did not verify; mark anything uncertain.
+If a required input is missing, the output is only the list of questions from Step 1. Otherwise, for each audience, give: the persona note (short), then the draft. Label each version with its audience (and doc type, for technical docs). Do not add facts, claims or numbers that the user did not provide or that you did not verify; mark anything uncertain.
