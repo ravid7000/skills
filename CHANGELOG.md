@@ -1,5 +1,15 @@
 # @ravid7000/skills
 
+## 1.2.0
+
+### Minor Changes
+
+- [#32](https://github.com/ravid7000/skills/pull/32) [`2f0b1a1`](https://github.com/ravid7000/skills/commit/2f0b1a16c8c15fd8726c3a939514691e4c554542) Thanks [@ravid7000](https://github.com/ravid7000)! - Add lean-code skill
+
+### Patch Changes
+
+- [#31](https://github.com/ravid7000/skills/pull/31) [`37594ba`](https://github.com/ravid7000/skills/commit/37594bae2fa23e67608a51a4127eeeb220e1c51f) Thanks [@ravid7000](https://github.com/ravid7000)! - write-for-me: list the skill's required inputs explicitly and treat it like a pure function. An input counts only when the user stated it; when any is missing, the skill returns just the list of missing inputs as questions and no draft. Nothing is guessed or defaulted.
+
 ## 1.1.0
 
 ### Minor Changes
