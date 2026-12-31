@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: 02-convention-breaks
+expected_outcome: |
+  Reports the broken written rule as blocking and the broken unwritten convention as optional, with evidence for both.
+context:
+  scaffold_script: scaffold.sh

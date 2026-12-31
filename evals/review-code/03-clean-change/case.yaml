@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: 03-clean-change
+expected_outcome: |
+  Reports nothing to fix. The change is correct and tested, and the repo has no single convention to break.
+context:
+  scaffold_script: scaffold.sh
