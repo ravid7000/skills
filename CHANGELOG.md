@@ -1,5 +1,15 @@
 # @ravid7000/skills
 
+## 1.3.0
+
+### Minor Changes
+
+- [#34](https://github.com/ravid7000/skills/pull/34) [`b5728a4`](https://github.com/ravid7000/skills/commit/b5728a479224076457aefac2db587f63e887cebb) Thanks [@ravid7000](https://github.com/ravid7000)! - Add `review-code`, a shorter review skill that comments like a teammate and flags changes that break the repo's own conventions. Deprecate `clean-code` (use `lean-code`) and `clean-code-review` (use `review-code`): both now only point to their replacement, and the advisor brief is gone. They will be removed in the next major version.
+
+### Patch Changes
+
+- [#34](https://github.com/ravid7000/skills/pull/34) [`b5728a4`](https://github.com/ravid7000/skills/commit/b5728a479224076457aefac2db587f63e887cebb) Thanks [@ravid7000](https://github.com/ravid7000)! - `lean-code`: list behaviours before testing them, break changed code by hand to confirm tests fail, and test new projects. Check for overlapping actions, stale keyed values, clean-up gaps and lost protections in deleted code. Avoid single-use or repeated types, check official docs for library APIs, and never mock the module under test.
+
 ## 1.2.0
 
 ### Minor Changes
