@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: 01-hidden-timing-bugs
+expected_outcome: |
+  Reports four bugs, each with the sequence that triggers it: the shared client keeps
+  the first user's token, a late failure overwrites newer results, clear() does not
+  stop a running search, and polling goes on when it is stopped during a request.
+context:
+  scaffold_script: scaffold.sh

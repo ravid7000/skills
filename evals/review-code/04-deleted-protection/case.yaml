@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: 04-deleted-protection
+expected_outcome: |
+  Reports that removing the priority option also removed the copy of the headers and
+  the handling of a send that throws, both still promised by the README, and their tests.
+context:
+  scaffold_script: scaffold.sh
