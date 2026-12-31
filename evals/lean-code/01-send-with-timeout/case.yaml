@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: 01-send-with-timeout
+expected_outcome: |
+  Working code, and tests that fail when the code is broken. The grader below only
+  checks that the file exists. The real score comes from scoring/: the hidden tests
+  run against the code, and mutation testing runs against the tests that were written.
+context:
+  scaffold_script: scaffold.sh
