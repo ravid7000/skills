@@ -23,7 +23,7 @@ Write for the reader, not the topic. Settle who the reader is before drafting an
 **Do not use for:**
 
 - Researching facts the content needs — use **finder** first, then write with this skill
-- Code comments or code changes — see **clean-code**
+- Code comments or code changes — see **lean-code**
 - Handoff notes for another agent — see **handing-off-work**
 - Making text pass AI detectors; this skill improves writing for the reader and makes no such promise
 

@@ -27,8 +27,8 @@ Prefer versioned installs, or using [agent-skills-cli](https://www.npmjs.com/pac
 <!-- SKILLS_INDEX_START -->
 | Skill | What it does |
 | --- | --- |
-| [**clean-code**](#clean-code) | Keeps every coding change minimal, reusable, and advisor-checked before it is written. |
-| [**clean-code-review**](#clean-code-review) | Reviews a diff against the PR intent and emits blunt, prefixed PR comments a reviewer can post as-is. |
+| [**clean-code**](#clean-code) | Deprecated. Use lean-code instead. |
+| [**clean-code-review**](#clean-code-review) | Deprecated. Use review-code instead. |
 | [**creating-agent-skills**](#creating-agent-skills) | Authors and validates new skills so they load reliably and survive review. |
 | [**debug-flow**](#debug-flow) | Traces broken flows across any stack with temporary correlated logs, then tears them out. |
 | [**finder**](#finder) | Answers research questions from current, cited sources instead of model memory. |
@@ -36,13 +36,14 @@ Prefer versioned installs, or using [agent-skills-cli](https://www.npmjs.com/pac
 | [**instrumenting-for-observability**](#instrumenting-for-observability) | Adds logging, metrics, and tracing designed backwards from the questions an outage will ask. |
 | [**lean-code**](#lean-code) | Makes the smallest code change that works, reuses existing code, and lists decisions made without the user. |
 | [**plan-with-me**](#plan-with-me) | Turns a vague request into a fact-grounded OpenSpec change by asking one question at a time and logging every decision. |
+| [**review-code**](#review-code) | Reviews a change the way a careful teammate would, against its intent and the repo's own conventions. |
 | [**write-for-me**](#write-for-me) | Writes and rewrites content for a named reader, from marketing copy to technical docs to de-AI'd drafts. |
 
 ### clean-code
 
 `workflow` · [Read the skill →](https://github.com/ravid7000/skills/tree/master/skills/clean-code)
 
-Keeps every coding change minimal, reusable, and advisor-checked before it is written.
+Deprecated. Use lean-code instead.
 
 ```bash
 npx skills add ravid7000/skills --skill clean-code
@@ -50,7 +51,7 @@ npx skills add ravid7000/skills --skill clean-code
 
 <details><summary>When the agent loads it</summary>
 
-Use when writing, refactoring, or extending code in any repo and the user wants a minimal, convention-matching change - the smallest diff that delivers the intent, reuse of existing code and installed packages, an advisor sub-agent consulted before each step, no comments, green tests and lint, and questions asked instead of assumptions. Triggers on "follow clean-code rules", "keep the change minimal", "write this cleanly", "apply the working rules", or any coding task where the user has opted into this convention.
+Deprecated, replaced by `lean-code`. Use when the user asks for the clean-code rules by name; for any other coding task, load `lean-code` directly.
 
 </details>
 
@@ -58,7 +59,7 @@ Use when writing, refactoring, or extending code in any repo and the user wants 
 
 `workflow` · [Read the skill →](https://github.com/ravid7000/skills/tree/master/skills/clean-code-review)
 
-Reviews a diff against the PR intent and emits blunt, prefixed PR comments a reviewer can post as-is.
+Deprecated. Use review-code instead.
 
 ```bash
 npx skills add ravid7000/skills --skill clean-code-review
@@ -66,7 +67,7 @@ npx skills add ravid7000/skills --skill clean-code-review
 
 <details><summary>When the agent loads it</summary>
 
-Use when the user asks to "review this PR", "review my diff", "check for clean-code violations", "comment on these changes", or wants structured review comments on existing code rather than new code written. Starts from the PR intent, checks logic and tests first, then minimal change, then light hygiene, and emits blunt prefixed comments that can be posted to GitHub on request.
+Deprecated, replaced by `review-code`. Use when the user asks for clean-code-review by name; for any other review, load `review-code` directly.
 
 </details>
 
@@ -179,6 +180,22 @@ npx skills add ravid7000/skills --skill plan-with-me
 <details><summary>When the agent loads it</summary>
 
 Use when a request is too large, vague, or contested to build directly - "plan this with me", "plan my work", "help me think through X", "write a spec / proposal / design doc", "make an OpenSpec change", "record the decisions as we go" - or when a feature, refactor, migration, or integration hides decisions nobody has made yet.
+
+</details>
+
+### review-code
+
+`workflow` · [Read the skill →](https://github.com/ravid7000/skills/tree/master/skills/review-code)
+
+Reviews a change the way a careful teammate would, against its intent and the repo's own conventions.
+
+```bash
+npx skills add ravid7000/skills --skill review-code
+```
+
+<details><summary>When the agent loads it</summary>
+
+Use when the user asks to "review this PR", "review my diff", "check my branch", "comment on these changes", or wants a second pair of eyes on existing code before merging, including whether it follows the repo's own coding conventions.
 
 </details>
 
